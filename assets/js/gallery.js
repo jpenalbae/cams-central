@@ -21,11 +21,17 @@
     return new Promise(function (resolve) {
       var img = new Image();
       var done = false;
+      var timer = null;
       function finish(ok) {
-        if (!done) {
-          done = true;
-          resolve(ok);
-        }
+        if (done) return;
+        done = true;
+        if (timer) clearTimeout(timer);
+        // Abort the underlying request so the browser stops showing the
+        // page as "loading" even if the host never responds.
+        img.onload = null;
+        img.onerror = null;
+        img.src = "";
+        resolve(ok);
       }
       img.onload = function () {
         // A 1x1 transparent placeholder can "load" from error pages;
@@ -37,7 +43,7 @@
       };
       img.src = src;
       // Give up after 5s so a dead host does not block the gallery.
-      setTimeout(function () {
+      timer = setTimeout(function () {
         finish(false);
       }, 5000);
     });
@@ -156,6 +162,30 @@
       closeSlideshow();
     }
   });
+
+  // Swipe gestures for mobile: swipe left/right to change webcam.
+  var touchStartX = 0;
+  var touchStartY = 0;
+  var SWIPE_THRESHOLD = 50; // px of horizontal travel required
+
+  slideshowEl.addEventListener("touchstart", function (ev) {
+    if (ev.touches.length !== 1) return;
+    touchStartX = ev.touches[0].clientX;
+    touchStartY = ev.touches[0].clientY;
+  }, { passive: true });
+
+  slideshowEl.addEventListener("touchend", function (ev) {
+    if (slideshowEl.hidden || ev.changedTouches.length !== 1) return;
+    var dx = ev.changedTouches[0].clientX - touchStartX;
+    var dy = ev.changedTouches[0].clientY - touchStartY;
+    // Ignore mostly-vertical swipes (e.g. scroll attempts).
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) {
+      showSlide(currentIndex + 1);
+    } else {
+      showSlide(currentIndex - 1);
+    }
+  }, { passive: true });
 
   function start() {
     fetch("webcams.json")

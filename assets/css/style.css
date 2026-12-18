@@ -232,6 +232,11 @@ main {
   border-radius: var(--radius);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
   background: var(--card-bg);
+  /* Prevent the browser from hijacking horizontal swipes as page
+     gestures or image drags. */
+  touch-action: pan-y;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .slide-title {

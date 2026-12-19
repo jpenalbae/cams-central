@@ -18,10 +18,20 @@
 
   const imageTimeout = 7000; // ms to wait for an image to load before giving up
 
+  // Cache-busting token, regenerated on every page load so webcam hosts
+  // (which often send long-lived cache headers) always serve a fresh image.
+  var cacheBuster = Date.now() + "-" + Math.floor(Math.random() * 1e9);
+
+  function freshUrl(src) {
+    return src + (src.indexOf("?") === -1 ? "?" : "&") + "_cb=" + cacheBuster;
+  }
+
   // Preload an image and resolve true/false depending on whether it loads.
   function imageLoads(src) {
     return new Promise(function (resolve) {
       var img = new Image();
+      // Bypass the browser cache so the check reflects the live image.
+      img.cacheBust = true;
       var done = false;
       var timer = null;
       function finish(ok) {
@@ -43,7 +53,7 @@
       img.onerror = function () {
         finish(false);
       };
-      img.src = src;
+      img.src = freshUrl(src);
       // Give up after 5s so a dead host does not block the gallery.
       timer = setTimeout(function () {
         finish(false);
@@ -72,7 +82,7 @@
     figure.setAttribute("aria-label", "Open slideshow: " + cam.description);
 
     var img = document.createElement("img");
-    img.src = cam.image;
+    img.src = freshUrl(cam.image);
     img.alt = cam.description;
     img.loading = "lazy";
     // Native tooltip showing the webcam title on hover.
@@ -132,7 +142,7 @@
   function showSlide(index) {
     currentIndex = (index + online.length) % online.length;
     var cam = online[currentIndex];
-    slideImage.src = cam.image;
+    slideImage.src = freshUrl(cam.image);
     slideImage.alt = cam.description;
     slideTitle.textContent = cam.description;
     counterEl.textContent = currentIndex + 1 + " / " + online.length;

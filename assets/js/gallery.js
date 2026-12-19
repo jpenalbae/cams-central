@@ -16,6 +16,8 @@
   var checking = false;
   var currentIndex = 0;
 
+  const imageTimeout = 7000; // ms to wait for an image to load before giving up
+
   // Preload an image and resolve true/false depending on whether it loads.
   function imageLoads(src) {
     return new Promise(function (resolve) {
@@ -45,7 +47,7 @@
       // Give up after 5s so a dead host does not block the gallery.
       timer = setTimeout(function () {
         finish(false);
-      }, 5000);
+      }, imageTimeout);
     });
   }
 
@@ -73,6 +75,8 @@
     img.src = cam.image;
     img.alt = cam.description;
     img.loading = "lazy";
+    // Native tooltip showing the webcam title on hover.
+    figure.title = cam.description;
 
     figure.appendChild(img);
     // Look up the current slideshow position at click time, since the

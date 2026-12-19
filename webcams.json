@@ -20,7 +20,7 @@
     "description": "Valdesqui Cota 1800."
   },
   {
-    "image": "https://infocar.dgt.es/etraffic/data/camaras/161042.jpg",
+    "image": "https://etraffic.dgt.es/camarasEtraffic/161042.jpg",
     "description": "Puerto de cotos cruce con carretera de valdesqui."
   },
   {
@@ -34,6 +34,10 @@
   {
     "image": "https://meteocercedilla.com/webcams/webcamsur.jpg",
     "description": "Venta marcelino sur."
+  },
+  {
+    "image": "https://meteocercedilla.com/webcams/webcamsureste.jpg",
+    "description": "Venta marcelino sureste."
   },
   {
     "image": "https://virt1g.us.to/wcentral/meteo-puerto.jpg",
@@ -52,19 +56,19 @@
     "description": "Estacion de navacerrada, Pala de montañeros y Guarramillas."
   },
   {
-    "image": "https://infocar.dgt.es/etraffic/data/camaras/163996.jpg",
+    "image": "https://etraffic.dgt.es/camarasEtraffic/163996.jpg",
     "description": "Puerto de navacerrada, cruce madrid-segovia con cotos-rascafria."
   },
   {
-    "image": "https://infocar.dgt.es/etraffic/data/camaras/161041.jpg",
+    "image": "https://etraffic.dgt.es/camarasEtraffic/161041.jpg",
     "description": "Carretera de villalba a navacerrada. Fuente de los geologos (1730m)."
   },
   {
-    "image": "https://infocar.dgt.es/etraffic/data/camaras/161040.jpg",
+    "image": "https://etraffic.dgt.es/camarasEtraffic/161040.jpg",
     "description": "Carretera de villalba a navacerrada. Estación el ventorillo (1484m)."
   },
   {
-    "image": "https://infocar.dgt.es/etraffic/data/camaras/163995.jpg",
+    "image": "https://etraffic.dgt.es/camarasEtraffic/163995.jpg",
     "description": "Carretera de segovia a navacerrada."
   },
   {
@@ -84,16 +88,12 @@
     "description": "Oteruelo del Valle - Rascafría. Cam 2"
   },
   {
-    "image": "https://infocar.dgt.es/etraffic/data/camaras/622.jpg",
+    "image": "https://etraffic.dgt.es/camarasEtraffic/1139.jpg",
+    "description": "A6 - Alto del leon 1511m"
+  },
+  {
+    "image": "https://etraffic.dgt.es/camarasEtraffic/622.jpg",
     "description": "A1 - Puerto de somosierra 1430m"
-  },
-  {
-    "image": "https://mavisdev.blob.core.windows.net/mavis/4gqms056p2kkrmugd5tfffz6zskxwvpz/Testero/latest.jpeg",
-    "description": "La Pinilla - Testero"
-  },
-  {
-    "image": "https://mavisdev.blob.core.windows.net/mavis/4gqms056p2kkrmugd5tfffz6zskxwvpz/SuperiorExpress/latest.jpeg",
-    "description": "La Pinilla - Superior Express"
   },
   {
     "image": "https://www.sierradebejar-lacovatilla.com/webcam/webcam1.jpg",

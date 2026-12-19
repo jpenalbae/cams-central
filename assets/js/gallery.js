@@ -92,7 +92,10 @@
   // Insert the entry at its JSON position so the gallery order always
   // matches webcams.json, regardless of reply order.
   function addOnlineInOrder(cam, jsonIndex) {
-    var figure = makeThumb(cam);
+    // Store this exact object in `online` so the thumbnail's click
+    // handler (which closes over `cam`) can find it via indexOf().
+    var entry = { image: cam.image, description: cam.description, jsonIndex: jsonIndex };
+    var figure = makeThumb(entry);
 
     // Find the first already-online entry that comes after this one in
     // the JSON and place the new thumbnail right before it.
@@ -103,7 +106,7 @@
         break;
       }
     }
-    online.splice(pos, 0, { image: cam.image, description: cam.description, jsonIndex: jsonIndex });
+    online.splice(pos, 0, entry);
     thumbEls.splice(pos, 0, figure);
 
     var refEl = thumbEls[pos + 1] || null;

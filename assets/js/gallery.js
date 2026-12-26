@@ -192,30 +192,40 @@
   });
   btnClose.addEventListener("click", closeSlideshow);
 
-  // Close when clicking/tapping outside the image area (but not on the
-  // controls or the image itself).
+  // Close when tapping/clicking outside the image area (but not on the
+  // controls or the image itself). Handled on touchend/touchstart only:
+  // the synthetic click that follows a tap can land on the gallery
+  // underneath once the overlay is hidden, so we must not rely on click.
   function isBackdropTarget(target) {
     return target === slideshowEl || target.classList.contains("slideshow-figure");
   }
 
-  slideshowEl.addEventListener("click", function (ev) {
-    if (isBackdropTarget(ev.target)) {
-      closeSlideshow();
-    }
-  });
+  var backdropTouch = false; // a tap on the backdrop started here
 
-  // Touch equivalent: a tap (not a swipe) outside the image closes the
-  // slideshow. The swipe handlers track touchStartX/Y for gesture
-  // detection; reuse them to distinguish taps from swipes.
+  slideshowEl.addEventListener("touchstart", function (ev) {
+    backdropTouch = ev.touches.length === 1 && isBackdropTarget(ev.target);
+  }, { passive: true });
+
   slideshowEl.addEventListener("touchend", function (ev) {
+    if (!backdropTouch) return;
+    backdropTouch = false;
     if (slideshowEl.hidden || ev.changedTouches.length !== 1) return;
-    if (!isBackdropTarget(ev.target)) return;
     var dx = ev.changedTouches[0].clientX - touchStartX;
     var dy = ev.changedTouches[0].clientY - touchStartY;
     // Ignore swipes; only close on a tap.
     if (Math.abs(dx) >= SWIPE_THRESHOLD || Math.abs(dy) >= SWIPE_THRESHOLD) return;
     closeSlideshow();
-  }, { passive: true });
+    // Swallow the synthetic click so it does not hit the gallery below.
+    ev.preventDefault();
+  }, { passive: false });
+
+  // Desktop fallback: close on a backdrop click that did not come from a
+  // touch (touch devices are covered by the handlers above).
+  slideshowEl.addEventListener("click", function (ev) {
+    if (ev.target === slideshowEl || ev.target.classList.contains("slideshow-figure")) {
+      closeSlideshow();
+    }
+  });
 
   document.addEventListener("keydown", function (ev) {
     if (slideshowEl.hidden) return;

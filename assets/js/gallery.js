@@ -5,6 +5,7 @@
   var statusEl = document.getElementById("status");
   var slideshowEl = document.getElementById("slideshow");
   var slideImage = document.getElementById("slide-image");
+  var slideWrap = slideImage.parentNode;
   var slideTitle = document.getElementById("slide-title");
   var counterEl = document.getElementById("counter");
   var btnPrev = document.getElementById("btn-prev");
@@ -157,6 +158,13 @@
     slideImage.src = freshUrl(cam.image);
     slideImage.alt = cam.description;
     slideImage.referrerPolicy = cam.referrerPolicy || "";
+    // Size the wrapper to the image's aspect ratio so the rounded border
+    // hugs the image and it fills whichever dimension is hit first.
+    slideImage.onload = function () {
+      if (slideImage.naturalWidth > 0 && slideImage.naturalHeight > 0) {
+        slideWrap.style.aspectRatio = slideImage.naturalWidth + " / " + slideImage.naturalHeight;
+      }
+    };
     slideTitle.textContent = cam.description;
     counterEl.textContent = currentIndex + 1 + " / " + online.length;
   }
@@ -170,7 +178,9 @@
 
   function closeSlideshow() {
     slideshowEl.hidden = true;
+    slideImage.onload = null;
     slideImage.src = "";
+    slideWrap.style.aspectRatio = "";
     document.body.style.overflow = "";
   }
 

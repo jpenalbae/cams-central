@@ -192,6 +192,31 @@
   });
   btnClose.addEventListener("click", closeSlideshow);
 
+  // Close when clicking/tapping outside the image area (but not on the
+  // controls or the image itself).
+  function isBackdropTarget(target) {
+    return target === slideshowEl || target.classList.contains("slideshow-figure");
+  }
+
+  slideshowEl.addEventListener("click", function (ev) {
+    if (isBackdropTarget(ev.target)) {
+      closeSlideshow();
+    }
+  });
+
+  // Touch equivalent: a tap (not a swipe) outside the image closes the
+  // slideshow. The swipe handlers track touchStartX/Y for gesture
+  // detection; reuse them to distinguish taps from swipes.
+  slideshowEl.addEventListener("touchend", function (ev) {
+    if (slideshowEl.hidden || ev.changedTouches.length !== 1) return;
+    if (!isBackdropTarget(ev.target)) return;
+    var dx = ev.changedTouches[0].clientX - touchStartX;
+    var dy = ev.changedTouches[0].clientY - touchStartY;
+    // Ignore swipes; only close on a tap.
+    if (Math.abs(dx) >= SWIPE_THRESHOLD || Math.abs(dy) >= SWIPE_THRESHOLD) return;
+    closeSlideshow();
+  }, { passive: true });
+
   document.addEventListener("keydown", function (ev) {
     if (slideshowEl.hidden) return;
     if (ev.key === "ArrowLeft") {

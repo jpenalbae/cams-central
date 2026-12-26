@@ -40,6 +40,15 @@
     "description": "Venta marcelino sureste."
   },
   {
+    "image": "https://wcentral.jpenalbae.workers.dev/?url=https://meteosierra.com/cams/puerto-de-navacerrada/webcam.jpg",
+    "description": "Puerto de Navacerrada 1830m"
+  },
+
+  {
+    "image": "https://wcentral.jpenalbae.workers.dev/?url=https://meteosierra.com/cams/telegrafo/webcam.jpg",
+    "description": "Puerto de Navacerrada Telegrafo 1802m"
+  },
+  {
     "image": "https://puertonavacerrada.com/webcam/WEBcamTeleg.jpg",
     "description": "Estacion de navacerrada, pista el telegrafo.",
     "referrerPolicy": "no-referrer"
@@ -64,6 +73,18 @@
   {
     "image": "https://etraffic.dgt.es/camarasEtraffic/163995.jpg",
     "description": "Carretera de segovia a navacerrada."
+  },
+  {
+    "image": "https://imgproxy.windy.com/_/full/plain/current/1745406379/original.jpg",
+    "description": "La Maliciosa (2.227m)."
+  },
+  {
+    "image": "https://wcentral.jpenalbae.workers.dev/?url=https://meteosierra.com/cams/sierra-de-guadarrama/webcam.jpg",
+    "description": "Cuerda larga, sierra de guadarrama (923m)."
+  },
+  {
+    "image": "https://wcentral.jpenalbae.workers.dev/?url=https://meteosierra.com/cams/sierra-de-ayllon/webcam.jpg",
+    "description": "Sierra de Ayllon (1320m)."
   },
   {
     "image": "http://www.meteooteruelo.info/cam.jpg",
@@ -96,6 +117,10 @@
   {
     "image": "https://www.sierradebejar-lacovatilla.com/webcam/webcam4.jpg",
     "description": "Sierra de Bejar - La covatilla, El cerrojo."
+  },
+  {
+    "image": "https://wcentral.jpenalbae.workers.dev/?url=https://meteosierra.com/cams/laguna-grande-de-gredos/webcam.jpg?t=1798301017478",
+    "description": "Refugio Elola, Laguna Grande sierra de gredos. Camara nueva"
   },
   {
     "image": "https://alberguesyrefugios.com/img/webcams/elola.jpg",

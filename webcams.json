@@ -40,20 +40,14 @@
     "description": "Venta marcelino sureste."
   },
   {
-    "image": "https://virt1g.us.to/wcentral/meteo-puerto.jpg",
-    "description": "Puerto de Navacerrada 1830m"
+    "image": "https://puertonavacerrada.com/webcam/WEBcamTeleg.jpg",
+    "description": "Estacion de navacerrada, pista el telegrafo.",
+    "referrerPolicy": "no-referrer"
   },
   {
-    "image": "https://virt1g.us.to/wcentral/meteo-telegrafo.jpg",
-    "description": "Puerto de Navacerrada Telegrafo 1802m"
-  },
-  {
-    "image": "https://virt1g.us.to/wcentral/WEBcamTeleg.jpg",
-    "description": "Estacion de navacerrada, pista el telegrafo."
-  },
-  {
-    "image": "https://virt1g.us.to/wcentral/WEBcamPala.jpg",
-    "description": "Estacion de navacerrada, Pala de montañeros y Guarramillas."
+    "image": "https://puertonavacerrada.com/webcam/WEBcamPala.jpg",
+    "description": "Estacion de navacerrada, Pala de montañeros y Guarramillas.",
+    "referrerPolicy": "no-referrer"
   },
   {
     "image": "https://etraffic.dgt.es/camarasEtraffic/163996.jpg",
@@ -70,14 +64,6 @@
   {
     "image": "https://etraffic.dgt.es/camarasEtraffic/163995.jpg",
     "description": "Carretera de segovia a navacerrada."
-  },
-  {
-    "image": "https://virt1g.us.to/wcentral/cuerda.jpg",
-    "description": "Cuerda larga, sierra de guadarrama."
-  },
-  {
-    "image": "https://virt1g.us.to/wcentral/meteo-sierra.jpg",
-    "description": "Cuerda larga, sierra de guadarrama (923m)."
   },
   {
     "image": "http://www.meteooteruelo.info/cam.jpg",
@@ -112,11 +98,7 @@
     "description": "Sierra de Bejar - La covatilla, El cerrojo."
   },
   {
-    "image": "https://virt1g.us.to/wcentral/meteo-elola.jpg",
-    "description": "Refugio Elola, Laguna Grande sierra de gredos. Camara nueva"
-  },
-  {
-    "image": "https://virt1g.us.to/wcentral/elola.jpg",
+    "image": "https://alberguesyrefugios.com/img/webcams/elola.jpg",
     "description": "Refugio Elola, Laguna Grande sierra de gredos. Camara antigua"
   },
   {

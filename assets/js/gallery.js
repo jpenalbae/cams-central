@@ -27,11 +27,15 @@
   }
 
   // Preload an image and resolve true/false depending on whether it loads.
-  function imageLoads(src) {
+  function imageLoads(cam) {
     return new Promise(function (resolve) {
       var img = new Image();
       // Bypass the browser cache so the check reflects the live image.
       img.cacheBust = true;
+      // Some webcam hosts reject requests that carry a referrer.
+      if (cam.referrerPolicy) {
+        img.referrerPolicy = cam.referrerPolicy;
+      }
       var done = false;
       var timer = null;
       function finish(ok) {
@@ -53,7 +57,7 @@
       img.onerror = function () {
         finish(false);
       };
-      img.src = freshUrl(src);
+      img.src = freshUrl(cam.image);
       // Give up after 5s so a dead host does not block the gallery.
       timer = setTimeout(function () {
         finish(false);
@@ -66,7 +70,7 @@
   function checkAll(entries, onOnline, onDone) {
     var pending = entries.length;
     entries.forEach(function (entry, index) {
-      imageLoads(entry.image).then(function (ok) {
+      imageLoads(entry).then(function (ok) {
         if (ok) onOnline(entry, index);
         pending -= 1;
         if (pending === 0) onDone();
@@ -85,6 +89,9 @@
     img.src = freshUrl(cam.image);
     img.alt = cam.description;
     img.loading = "lazy";
+    if (cam.referrerPolicy) {
+      img.referrerPolicy = cam.referrerPolicy;
+    }
     // Native tooltip showing the webcam title on hover.
     figure.title = cam.description;
 
@@ -108,7 +115,12 @@
   function addOnlineInOrder(cam, jsonIndex) {
     // Store this exact object in `online` so the thumbnail's click
     // handler (which closes over `cam`) can find it via indexOf().
-    var entry = { image: cam.image, description: cam.description, jsonIndex: jsonIndex };
+    var entry = {
+      image: cam.image,
+      description: cam.description,
+      referrerPolicy: cam.referrerPolicy,
+      jsonIndex: jsonIndex
+    };
     var figure = makeThumb(entry);
 
     // Find the first already-online entry that comes after this one in
@@ -144,6 +156,7 @@
     var cam = online[currentIndex];
     slideImage.src = freshUrl(cam.image);
     slideImage.alt = cam.description;
+    slideImage.referrerPolicy = cam.referrerPolicy || "";
     slideTitle.textContent = cam.description;
     counterEl.textContent = currentIndex + 1 + " / " + online.length;
   }

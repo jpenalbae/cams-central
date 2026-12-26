@@ -217,8 +217,11 @@ main {
 
 .slideshow-figure {
   margin: 0;
-  max-width: min(92vw, 1100px);
-  max-height: 88vh;
+  /* Stretch to the maximum available width/height (minus the slideshow
+     padding and room for the title below the image). */
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100vh - 6rem);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -226,17 +229,46 @@ main {
 }
 
 .slideshow-figure img {
+  /* Scale up small images to fill the available space; width/height with
+     object-fit: contain keeps the aspect ratio in both directions. */
+  width: 100%;
+  height: calc(100vh - 6rem - 3rem);
+  /* Limit to whichever dimension binds first so the image always fits
+     fully on screen. */
   max-width: 100%;
-  max-height: calc(88vh - 5rem);
+  max-height: calc(100vh - 6rem - 3rem);
+  /* Shrink the box to the image's own aspect ratio (no empty bands),
+     but never below the size at which contain already fills the box. */
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
-  border-radius: var(--radius);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-  background: var(--card-bg);
   /* Prevent the browser from hijacking horizontal swipes as page
      gestures or image drags. */
   touch-action: pan-y;
   -webkit-user-drag: none;
   user-select: none;
+}
+
+/* Wrapper that sticks to the image's aspect ratio so the rounded
+   border, shadow and background hug the image exactly. */
+.slideshow-img-wrap {
+  max-width: 100%;
+  max-height: calc(100vh - 6rem - 3rem);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  background: var(--card-bg);
+  overflow: hidden;
+  display: flex;
+}
+
+.slideshow-img-wrap img {
+  /* The image fills the wrapper; the wrapper shrinks to the image's
+     aspect ratio via min-width/min-height: 0 and object-fit: contain. */
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
 }
 
 .slide-title {

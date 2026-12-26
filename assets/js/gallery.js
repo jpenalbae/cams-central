@@ -6,6 +6,7 @@
   var slideshowEl = document.getElementById("slideshow");
   var slideImage = document.getElementById("slide-image");
   var slideWrap = slideImage.parentNode;
+  var figureEl = slideWrap.parentNode;
   var slideTitle = document.getElementById("slide-title");
   var counterEl = document.getElementById("counter");
   var btnPrev = document.getElementById("btn-prev");
@@ -152,6 +153,21 @@
       (checking ? " (checking…)" : "");
   }
 
+  // Compute the wrapper's exact pixel size from the image's natural
+  // aspect ratio: scale = min(maxW / w, maxH / h), so the image fills
+  // whichever dimension binds first and the wrapper hugs it exactly.
+  function sizeSlideWrap() {
+    var w = slideImage.naturalWidth;
+    var h = slideImage.naturalHeight;
+    if (!w || !h) return;
+    var maxW = slideshowEl.clientWidth - 32;
+    var maxH = window.innerHeight - 96;
+    if (maxW <= 0 || maxH <= 0) return;
+    var scale = Math.min(maxW / w, maxH / h);
+    slideWrap.style.width = Math.floor(w * scale) + "px";
+    slideWrap.style.height = Math.floor(h * scale) + "px";
+  }
+
   function showSlide(index) {
     currentIndex = (index + online.length) % online.length;
     var cam = online[currentIndex];
@@ -161,10 +177,11 @@
     // Size the wrapper to the image's aspect ratio so the rounded border
     // hugs the image and it fills whichever dimension is hit first.
     slideImage.onload = function () {
-      if (slideImage.naturalWidth > 0 && slideImage.naturalHeight > 0) {
-        slideWrap.style.aspectRatio = slideImage.naturalWidth + " / " + slideImage.naturalHeight;
-      }
+      sizeSlideWrap();
     };
+    if (slideImage.complete && slideImage.naturalWidth > 0) {
+      sizeSlideWrap();
+    }
     slideTitle.textContent = cam.description;
     counterEl.textContent = currentIndex + 1 + " / " + online.length;
   }
@@ -180,7 +197,8 @@
     slideshowEl.hidden = true;
     slideImage.onload = null;
     slideImage.src = "";
-    slideWrap.style.aspectRatio = "";
+    slideWrap.style.width = "";
+    slideWrap.style.height = "";
     document.body.style.overflow = "";
   }
 
@@ -192,39 +210,8 @@
   });
   btnClose.addEventListener("click", closeSlideshow);
 
-  // Close when tapping/clicking outside the image area (but not on the
-  // controls or the image itself). Handled on touchend/touchstart only:
-  // the synthetic click that follows a tap can land on the gallery
-  // underneath once the overlay is hidden, so we must not rely on click.
-  function isBackdropTarget(target) {
-    return target === slideshowEl || target.classList.contains("slideshow-figure");
-  }
-
-  var backdropTouch = false; // a tap on the backdrop started here
-
-  slideshowEl.addEventListener("touchstart", function (ev) {
-    backdropTouch = ev.touches.length === 1 && isBackdropTarget(ev.target);
-  }, { passive: true });
-
-  slideshowEl.addEventListener("touchend", function (ev) {
-    if (!backdropTouch) return;
-    backdropTouch = false;
-    if (slideshowEl.hidden || ev.changedTouches.length !== 1) return;
-    var dx = ev.changedTouches[0].clientX - touchStartX;
-    var dy = ev.changedTouches[0].clientY - touchStartY;
-    // Ignore swipes; only close on a tap.
-    if (Math.abs(dx) >= SWIPE_THRESHOLD || Math.abs(dy) >= SWIPE_THRESHOLD) return;
-    closeSlideshow();
-    // Swallow the synthetic click so it does not hit the gallery below.
-    ev.preventDefault();
-  }, { passive: false });
-
-  // Desktop fallback: close on a backdrop click that did not come from a
-  // touch (touch devices are covered by the handlers above).
-  slideshowEl.addEventListener("click", function (ev) {
-    if (ev.target === slideshowEl || ev.target.classList.contains("slideshow-figure")) {
-      closeSlideshow();
-    }
+  window.addEventListener("resize", function () {
+    if (!slideshowEl.hidden) sizeSlideWrap();
   });
 
   document.addEventListener("keydown", function (ev) {
@@ -238,21 +225,43 @@
     }
   });
 
-  // Swipe gestures for mobile: swipe left/right to change webcam.
+  // Close when clicking/tapping outside the image (on the overlay or the
+  // figure's empty area), but not on the image, controls or title.
+  function isBackdropTarget(target) {
+    return target === slideshowEl || target === figureEl;
+  }
+
+  slideshowEl.addEventListener("click", function (ev) {
+    if (slideshowEl.hidden) return;
+    if (isBackdropTarget(ev.target)) closeSlideshow();
+  });
+
+  // Swipe gestures for mobile: swipe left/right to change webcam; tap
+  // outside the image closes the slideshow.
   var touchStartX = 0;
   var touchStartY = 0;
   var SWIPE_THRESHOLD = 50; // px of horizontal travel required
+  var backdropTouch = false;
 
   slideshowEl.addEventListener("touchstart", function (ev) {
     if (ev.touches.length !== 1) return;
     touchStartX = ev.touches[0].clientX;
     touchStartY = ev.touches[0].clientY;
+    backdropTouch = isBackdropTarget(ev.target);
   }, { passive: true });
 
   slideshowEl.addEventListener("touchend", function (ev) {
     if (slideshowEl.hidden || ev.changedTouches.length !== 1) return;
     var dx = ev.changedTouches[0].clientX - touchStartX;
     var dy = ev.changedTouches[0].clientY - touchStartY;
+    // Tap (not a swipe) outside the image closes the slideshow.
+    // preventDefault() stops the synthetic click from reaching the
+    // gallery thumbnails underneath once the overlay is hidden.
+    if (backdropTouch && Math.abs(dx) < SWIPE_THRESHOLD && Math.abs(dy) < SWIPE_THRESHOLD) {
+      ev.preventDefault();
+      closeSlideshow();
+      return;
+    }
     // Ignore mostly-vertical swipes (e.g. scroll attempts).
     if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
     if (dx < 0) {
@@ -260,7 +269,7 @@
     } else {
       showSlide(currentIndex - 1);
     }
-  }, { passive: true });
+  }, { passive: false });
 
   function start() {
     fetch("webcams.json")

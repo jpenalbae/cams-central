@@ -221,52 +221,33 @@ main {
      padding and room for the title below the image). */
   width: 100%;
   max-width: 100%;
-  max-height: calc(100vh - 6rem);
+  max-height: calc(100vh - 10rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.8rem;
 }
 
-.slideshow-figure img {
-  /* Scale up small images to fill the available space; width/height with
-     object-fit: contain keeps the aspect ratio in both directions. */
+/* Wrapper that hugs the image exactly. Its pixel size is computed in JS
+   (sizeSlideWrap) from the image's natural aspect ratio, filling whichever
+   dimension — width or height — is hit first. */
+.slideshow-img-wrap {
+  border-radius: var(--radius);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  background: var(--card-bg);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.slideshow-img-wrap img {
+  display: block;
   width: 100%;
-  height: calc(100vh - 6rem - 3rem);
-  /* Limit to whichever dimension binds first so the image always fits
-     fully on screen. */
-  max-width: 100%;
-  max-height: calc(100vh - 6rem - 3rem);
-  /* Shrink the box to the image's own aspect ratio (no empty bands),
-     but never below the size at which contain already fills the box. */
-  min-width: 0;
-  min-height: 0;
-  object-fit: contain;
+  height: 100%;
   /* Prevent the browser from hijacking horizontal swipes as page
      gestures or image drags. */
   touch-action: pan-y;
   -webkit-user-drag: none;
   user-select: none;
-}
-
-/* Wrapper that sticks to the image's aspect ratio (set from JS via
-   aspect-ratio) so the rounded border, shadow and background hug the
-   image exactly. It fills whichever dimension — width or height — is
-   hit first, preserving the ratio. */
-.slideshow-img-wrap {
-  width: 100%;
-  max-width: 100%;
-  max-height: calc(100vh - 6rem - 3rem);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-  background: var(--card-bg);
-  overflow: hidden;
-}
-
-.slideshow-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .slide-title {
